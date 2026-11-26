@@ -154,7 +154,9 @@
         { t: 'Vacantes', href: 'reclutamiento.html#vacantes', ve: 'personal', viejo: 'nomina_permiso' }] },
       { t: 'Cumplimiento', items: [
         { t: 'Calculadoras', d: 'Neto y prestaciones', nomina: '/calculadoras', ve: 'nomina' },
-        { t: 'Empleadores y parámetros', nomina: '/parametros', ve: 'nomina' }] }] },
+        { t: 'Empleadores y parámetros', nomina: '/parametros', ve: 'nomina' }] },
+      { t: 'Archivo', items: [
+        { t: 'Etiquetas de carpetas', d: 'Lomo y frente con el logo (carpetas de 4 y 5 pulgadas)', href: 'etiquetas.html', ve: 'personal', viejo: 'nomina_permiso' }] }] },
     { k: 'lobby', t: 'Lobby', ve: 'lobby', grupos: [
       { t: 'En vivo', items: [
         { t: 'Tablero de portería', d: 'Quién está adentro en cada torre', href: 'admin.html?m=lobby#tablero', ve: 'lobby' },

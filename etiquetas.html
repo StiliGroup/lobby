@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Etiquetas de carpetas · Stili Soft</title>
+<meta name="description" content="Etiquetas estándar del lomo y del frente de las carpetas de archivo (3 argollas, 4 y 5 pulgadas), con el logo de Stili.">
+<meta name="theme-color" content="#003A75">
+<link rel="icon" href="portal/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="stili-estilo.css?v=3.0">
+<style>
+.wrap { max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 20px; padding-block: 18px; align-items: start; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--sombra); padding: 16px; }
+label.c { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+.c-in { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--fg); font: inherit; }
+textarea.c-in { min-height: 110px; resize: vertical; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.seg { display: flex; gap: 8px; }
+.seg button { flex: 1; padding: 9px; border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; font-weight: 700; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.btn { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 700; cursor: pointer; }
+.btn.primario { background: var(--navy); color: #fff; border-color: var(--navy); }
+.guardadas { margin-top: 14px; display: grid; gap: 6px; }
+.guardadas div { display: flex; gap: 6px; align-items: center; }
+.guardadas button.n { flex: 1; text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); cursor: pointer; font-size: 13px; }
+.guardadas button.x { border: 0; background: none; cursor: pointer; font-size: 16px; color: var(--crit); }
+.vista { overflow: auto; }
+.vista h3 { margin: 4px 0 8px; font-size: 14px; color: var(--titulo); }
+.escala { transform-origin: top left; }
+.marco { background: #cfd8dc; padding: 12px; border-radius: 10px; margin-bottom: 18px; overflow: hidden; }
+.nota { color: var(--muted); font-size: 13px; }
+
+/* ======== Piezas imprimibles (medidas reales en pulgadas) ======== */
+.hoja { background: #fff; color: #13293D; font-family: Montserrat, "Segoe UI", sans-serif; position: relative; overflow: hidden; }
+/* LOMO: tira de 10.5 in de largo por 4 o 5 in de ancho, sobre hoja carta horizontal */
+.hoja.lomo { width: 11in; height: 8.5in; }
+.tira { position: absolute; left: .25in; top: .25in; width: 10.5in; border: 1px dashed #8a99a5; display: flex; align-items: stretch; background: #fff; }
+.tira .franja { width: .45in; background: #003A75; border-right: .07in solid #DCB40C; flex: none; }
+.tira .logo { flex: none; width: 2.1in; display: flex; align-items: center; justify-content: center; padding: 0 .15in; }
+.tira .logo img { width: 100%; }
+.tira .texto { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 .25in; min-width: 0; }
+.tira .torre { font-size: 15pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #B8880C; }
+.tira .titulo { font-weight: 800; color: #003A75; line-height: 1.05; margin: .04in 0; }
+.tira .sub { font-size: 14pt; font-weight: 500; color: #3a4d5c; }
+.tira .num { flex: none; width: 1.7in; border-left: .02in solid #D5DEE3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.tira .num small { font-size: 10pt; letter-spacing: .1em; color: #5A6B78; font-weight: 600; }
+.tira .num b { font-size: 34pt; color: #003A75; line-height: 1; font-weight: 800; }
+.tira .num span { font-size: 12pt; font-weight: 600; color: #3a4d5c; margin-top: .06in; }
+.tira.a4 { height: 4in; } .tira.a5 { height: 5in; }
+.tira.a4 .titulo { font-size: 44pt; } .tira.a5 .titulo { font-size: 54pt; }
+/* FRENTE: hoja carta vertical */
+.hoja.frente { width: 8.5in; height: 11in; }
+.frente .borde { position: absolute; inset: .35in; border: .06in solid #003A75; border-radius: .08in; padding: .5in .55in; display: flex; flex-direction: column; }
+.frente .borde::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: .22in; background: #DCB40C; border-radius: .03in .03in 0 0; }
+.frente .logo img { width: 3.4in; margin-top: .25in; }
+.frente .torre { margin-top: .5in; font-size: 18pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #B8880C; }
+.frente .titulo { font-size: 50pt; font-weight: 800; color: #003A75; line-height: 1.05; margin: .1in 0 .25in; }
+.frente .linea { height: .05in; width: 2in; background: #DCB40C; margin-bottom: .3in; }
+.frente ul { margin: 0; padding-left: .3in; font-size: 20pt; line-height: 1.5; color: #20384d; }
+.frente .pie { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; border-top: .02in solid #D5DEE3; padding-top: .2in; font-size: 16pt; color: #3a4d5c; font-weight: 600; }
+.frente .pie b { color: #003A75; font-size: 34pt; font-weight: 800; }
+
+@page lomo { size: 11in 8.5in; margin: 0; }
+@page frente { size: 8.5in 11in; margin: 0; }
+.imprimible .lomo { page: lomo; } .imprimible .frente { page: frente; }
+@media print {
+  body { background: #fff; min-height: 0; }
+  .cabecera, .panel, .vista h3, .nota { display: none !important; }
+  .marco { background: none; padding: 0; margin: 0; height: auto !important; overflow: visible; border-radius: 0; }
+  .wrap { display: block; padding: 0; max-width: none; }
+  .card.vista { border: 0; box-shadow: none; padding: 0; overflow: visible; background: none; }
+  .escala { transform: none !important; margin: 0 !important; }
+  .hoja { break-after: page; box-shadow: none; }
+  body.solo-lomo .hoja.frente, body.solo-frente .hoja.lomo { display: none; }
+  .tira { border-color: #c5ced5; }
+}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="fila gutter"><div class="titulo"><small>Stili Group · Módulo</small><b>Etiquetas de carpetas</b></div><a href="portal/" style="margin-left:auto;color:#C9D3DF;font-size:14px">← Portal</a></div></header>
+<div class="wrap gutter">
+  <section class="card panel">
+    <b>Datos de la carpeta</b>
+    <label class="c" for="torre">Torre o cliente</label>
+    <input class="c-in" id="torre" placeholder="Torre Niza 7" autocomplete="off">
+    <label class="c" for="titulo">¿Qué contiene? (título grande)</label>
+    <input class="c-in" id="titulo" placeholder="Contratos de suplidores" autocomplete="off">
+    <label class="c" for="lista">Detalle (una línea por renglón, sale en el frente)</label>
+    <textarea class="c-in" id="lista" placeholder="Seguridad&#10;Limpieza&#10;Mantenimiento de ascensores"></textarea>
+    <div class="dos">
+      <div><label class="c" for="periodo">Período / año</label><input class="c-in" id="periodo" placeholder="2026"></div>
+      <div><label class="c" for="num">N.º de carpeta</label><input class="c-in" id="num" placeholder="03"></div>
+    </div>
+    <label class="c" for="area">Área o departamento</label>
+    <input class="c-in" id="area" placeholder="Administración">
+    <label class="c">Tamaño de la carpeta (lomo)</label>
+    <div class="seg"><button type="button" data-t="4" aria-pressed="true">4 pulgadas</button><button type="button" data-t="5" aria-pressed="false">5 pulgadas</button></div>
+    <div class="btns">
+      <button class="btn primario" id="p-todo" type="button">🖨 Imprimir lomo y frente</button>
+      <button class="btn" id="p-lomo" type="button">Solo lomo</button>
+      <button class="btn" id="p-frente" type="button">Solo frente</button>
+    </div>
+    <div class="btns"><button class="btn" id="guardar" type="button">💾 Guardar esta etiqueta</button><button class="btn" id="nueva" type="button">Nueva</button></div>
+    <div class="guardadas" id="guardadas"></div>
+    <p class="nota" style="margin-top:14px">Al imprimir elija tamaño de papel <b>Carta</b>, escala <b>100 %</b> y márgenes <b>ninguno</b>. El lomo sale en hoja horizontal; recorte por la línea punteada y colóquelo en el lomo. El frente es una hoja carta completa.</p>
+  </section>
+  <section class="card vista imprimible" id="vista">
+    <h3>Lomo (se imprime en hoja carta horizontal)</h3>
+    <div class="marco"><div class="escala" id="esc1"><div class="hoja lomo" id="h-lomo"></div></div></div>
+    <h3>Frente (hoja carta vertical)</h3>
+    <div class="marco"><div class="escala" id="esc2"><div class="hoja frente" id="h-frente"></div></div></div>
+  </section>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CAMPOS = ['torre', 'titulo', 'lista', 'periodo', 'num', 'area'];
+const LOGO = 'portal/logo.png';
+let tam = '4';
+
+function datos() { const d = { tam }; CAMPOS.forEach(k => d[k] = $('#' + k).value.trim()); return d; }
+function poner(d) { CAMPOS.forEach(k => $('#' + k).value = d[k] || ''); tam = d.tam === '5' ? '5' : '4'; botonesTam(); dibujar(); }
+function botonesTam() { document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tam))); }
+
+function dibujar() {
+  const d = datos();
+  const lineas = d.lista.split(/\n+/).map(x => x.trim()).filter(Boolean);
+  const sub = [d.periodo, d.area].filter(Boolean).join(' · ');
+  const largo = (d.titulo || 'Título de la carpeta').length;
+  const tamTitulo = largo > 34 ? .62 : largo > 24 ? .78 : largo > 16 ? .9 : 1;
+  $('#h-lomo').innerHTML =
+    '<div class="tira a' + d.tam + '"><div class="franja"></div><div class="logo"><img src="' + LOGO + '" alt="Stili Group"></div>' +
+    '<div class="texto"><div class="torre">' + esc(d.torre || 'Torre o cliente') + '</div>' +
+    '<div class="titulo" style="font-size:' + (d.tam === '5' ? 54 : 44) * tamTitulo + 'pt">' + esc(d.titulo || 'Título de la carpeta') + '</div>' +
+    '<div class="sub">' + esc(sub) + '</div></div>' +
+    '<div class="num"><small>CARPETA</small><b>' + esc(d.num || '—') + '</b><span>' + d.tam + '"</span></div></div>';
+  $('#h-frente').innerHTML =
+    '<div class="borde"><div class="logo"><img src="' + LOGO + '" alt="Stili Group"></div>' +
+    '<div class="torre">' + esc(d.torre || 'Torre o cliente') + '</div>' +
+    '<div class="titulo" style="font-size:' + 50 * tamTitulo + 'pt">' + esc(d.titulo || 'Título de la carpeta') + '</div><div class="linea"></div>' +
+    (lineas.length ? '<ul>' + lineas.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
+    '<div class="pie"><span>' + esc(sub) + '</span><span>Carpeta <b>' + esc(d.num || '—') + '</b></span></div></div>';
+  ajustar();
+}
+function ajustar() {  // vista previa reducida al ancho disponible (la impresión siempre es a tamaño real)
+  const ancho = $('#vista').clientWidth - 48;
+  [['esc1', 11 * 96], ['esc2', 8.5 * 96]].forEach(([id, px]) => {
+    const e = $('#' + id), k = Math.min(1, ancho / px);
+    e.style.transform = 'scale(' + k + ')'; e.style.width = px + 'px';
+    e.parentElement.style.height = (e.firstElementChild.offsetHeight * k + 24) + 'px';
+  });
+}
+function imprimir(modo) {
+  document.body.classList.remove('solo-lomo', 'solo-frente');
+  if (modo) document.body.classList.add('solo-' + modo);
+  setTimeout(() => window.print(), 50);
+}
+
+// ---- etiquetas guardadas en este navegador
+const LS = 'stili_etiquetas_carpetas';
+function lista() { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) { return []; } }
+function guardarLista(l) { try { localStorage.setItem(LS, JSON.stringify(l)); } catch (e) { alert('Este navegador no deja guardar. Use "Imprimir" directamente.'); } }
+function pintarGuardadas() {
+  const l = lista();
+  $('#guardadas').innerHTML = l.length ? '<b style="font-size:13px">Guardadas</b>' + l.map((d, i) =>
+    '<div><button class="n" data-i="' + i + '">' + esc((d.torre || 'Sin torre') + ' · ' + (d.titulo || 'Sin título') + (d.num ? ' · #' + d.num : '')) + '</button><button class="x" data-x="' + i + '" title="Quitar">✕</button></div>').join('') : '';
+}
+$('#guardadas').addEventListener('click', e => {
+  const l = lista();
+  if (e.target.dataset.i != null) poner(l[+e.target.dataset.i]);
+  if (e.target.dataset.x != null) { l.splice(+e.target.dataset.x, 1); guardarLista(l); pintarGuardadas(); }
+});
+$('#guardar').onclick = () => {
+  const d = datos();
+  if (!d.titulo) { alert('Escriba qué contiene la carpeta.'); return; }
+  const l = lista().filter(x => !(x.torre === d.torre && x.titulo === d.titulo && x.num === d.num));
+  l.unshift(d); guardarLista(l.slice(0, 200)); pintarGuardadas();
+};
+$('#nueva').onclick = () => poner({ tam });
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { tam = b.dataset.t; botonesTam(); dibujar(); });
+CAMPOS.forEach(k => $('#' + k).addEventListener('input', dibujar));
+$('#p-todo').onclick = () => imprimir(''); $('#p-lomo').onclick = () => imprimir('lomo'); $('#p-frente').onclick = () => imprimir('frente');
+window.addEventListener('resize', ajustar);
+window.addEventListener('afterprint', () => document.body.classList.remove('solo-lomo', 'solo-frente'));
+pintarGuardadas(); dibujar();
+</script>
+</body>
+</html>
