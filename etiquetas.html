@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Etiquetas de carpetas · Stili Soft</title>
-<meta name="description" content="Etiquetas estándar del lomo y del frente de las carpetas de archivo (3 argollas, 4 y 5 pulgadas), con el logo de Stili.">
+<meta name="description" content="Etiquetas estándar del lomo y del frente de las carpetas de archivo (3 argollas, de 1 a 5 pulgadas), con el logo de Stili.">
 <meta name="theme-color" content="#003A75">
 <link rel="icon" href="portal/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
@@ -49,8 +49,13 @@ textarea.c-in { min-height: 110px; resize: vertical; }
 .tira .num small { font-size: 10pt; letter-spacing: .1em; color: #5A6B78; font-weight: 600; }
 .tira .num b { font-size: 34pt; color: #003A75; line-height: 1; font-weight: 800; }
 .tira .num span { font-size: 12pt; font-weight: 600; color: #3a4d5c; margin-top: .06in; }
-.tira.a4 { height: 4in; } .tira.a5 { height: 5in; }
-.tira.a4 .titulo { font-size: 44pt; } .tira.a5 .titulo { font-size: 54pt; }
+.tira.a1 { height: 1in; } .tira.a2 { height: 2in; } .tira.a3 { height: 3in; } .tira.a4 { height: 4in; } .tira.a5 { height: 5in; }
+/* lomos delgados (1 y 2 pulgadas): se compactan logo, número y textos para que todo quepa en el alto */
+.tira.a1 .logo, .tira.a2 .logo { width: 1.2in; padding: 0 .08in; } .tira.a1 .num, .tira.a2 .num { width: 1in; }
+.tira.a1 .franja, .tira.a2 .franja { width: .3in; } .tira.a1 .texto { padding: 0 .15in; } .tira.a1 .torre { font-size: 9pt; } .tira.a1 .sub { font-size: 9pt; }
+.tira.a2 .torre { font-size: 11pt; } .tira.a2 .sub { font-size: 11pt; }
+.tira.a1 .num small { font-size: 7pt; } .tira.a1 .num b { font-size: 20pt; } .tira.a1 .num span { font-size: 8pt; margin-top: 0; }
+.tira.a2 .num b { font-size: 26pt; }
 /* FRENTE: hoja carta vertical */
 .hoja.frente { width: 8.5in; height: 11in; }
 .frente .borde { position: absolute; inset: .35in; border: .06in solid #003A75; border-radius: .08in; padding: .5in .55in; display: flex; flex-direction: column; }
@@ -97,7 +102,7 @@ textarea.c-in { min-height: 110px; resize: vertical; }
     <label class="c" for="area">Área o departamento</label>
     <input class="c-in" id="area" placeholder="Administración">
     <label class="c">Tamaño de la carpeta (lomo)</label>
-    <div class="seg"><button type="button" data-t="4" aria-pressed="true">4 pulgadas</button><button type="button" data-t="5" aria-pressed="false">5 pulgadas</button></div>
+    <div class="seg"><button type="button" data-t="1" aria-pressed="false">1"</button><button type="button" data-t="2" aria-pressed="false">2"</button><button type="button" data-t="3" aria-pressed="false">3"</button><button type="button" data-t="4" aria-pressed="true">4"</button><button type="button" data-t="5" aria-pressed="false">5"</button></div>
     <div class="btns">
       <button class="btn primario" id="p-todo" type="button">🖨 Imprimir lomo y frente</button>
       <button class="btn" id="p-lomo" type="button">Solo lomo</button>
@@ -122,7 +127,7 @@ const LOGO = 'portal/logo.png';
 let tam = '4';
 
 function datos() { const d = { tam }; CAMPOS.forEach(k => d[k] = $('#' + k).value.trim()); return d; }
-function poner(d) { CAMPOS.forEach(k => $('#' + k).value = d[k] || ''); tam = d.tam === '5' ? '5' : '4'; botonesTam(); dibujar(); }
+function poner(d) { CAMPOS.forEach(k => $('#' + k).value = d[k] || ''); tam = ['1', '2', '3', '4', '5'].indexOf(String(d.tam)) >= 0 ? String(d.tam) : '4'; botonesTam(); dibujar(); }
 function botonesTam() { document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tam))); }
 
 function dibujar() {
@@ -134,7 +139,7 @@ function dibujar() {
   $('#h-lomo').innerHTML =
     '<div class="tira a' + d.tam + '"><div class="franja"></div><div class="logo"><img src="' + LOGO + '" alt="Stili Group"></div>' +
     '<div class="texto"><div class="torre">' + esc(d.torre || 'Torre o cliente') + '</div>' +
-    '<div class="titulo" style="font-size:' + (d.tam === '5' ? 54 : 44) * tamTitulo + 'pt">' + esc(d.titulo || 'Título de la carpeta') + '</div>' +
+    '<div class="titulo" style="font-size:' + ({ 1: 22, 2: 32, 3: 38, 4: 44, 5: 54 }[d.tam] || 44) * tamTitulo + 'pt">' + esc(d.titulo || 'Título de la carpeta') + '</div>' +
     '<div class="sub">' + esc(sub) + '</div></div>' +
     '<div class="num"><small>CARPETA</small><b>' + esc(d.num || '—') + '</b><span>' + d.tam + '"</span></div></div>';
   $('#h-frente').innerHTML =

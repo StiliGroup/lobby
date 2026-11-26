@@ -342,6 +342,7 @@ function pintarPortal(r) {
     if (lobby) h += tile('🛎', 'Lobby', 'Portería: registro de accesos, tablero, apartamentos, hosts y renta corta, solicitudes por revisar y lista negra.', 'href="../admin.html?m=lobby"');
     if (tiene('ajustes', 'admin')) h += tile('⚙️', 'Ajustes', 'Usuarios, claves y permisos' + (a.papelera ? ', papelera' : '') + ' y políticas del sistema.', 'href="../admin.html?m=admin"');
     if (tiene('demo') || a.demo === undefined) h += tile('🧪', 'DEMO', 'Pruebe todos los módulos con datos de ejemplo: portería, propietarios, hosts, huéspedes y los módulos nuevos.', 'href="../demo.html"');
+    h += tile('🗂', 'Etiquetas de carpetas', 'Lomo y frente con el logo para las carpetas de archivo de 1, 2, 3, 4 y 5 pulgadas.', 'href="../etiquetas.html"');
     h += tile('🙋', 'Mi tarjeta, display y firma', 'Mis datos, mi firma de correo, foto de WhatsApp (display) y tarjeta, y los descargables de la marca (logos, hoja timbrada, plantillas).', 'href="#mi" data-mi="1"');
     $('#tiles').innerHTML = h || '<p class="nota">Su usuario todavía no tiene secciones asignadas. Pídalas al Gerente General.</p>';
     pintarMi(u, a);
